@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Manual Interactivo y Gráfico de KPIs</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; padding: 30px; background-color: #f8f9fa; color: #343a40; }
+        h1 { color: #1e8449; border-bottom: 3px solid #1e8449; padding-bottom: 15px; margin-top: 0; }
+        h2 { color: #2c3e50; border-left: 5px solid #3498db; padding-left: 15px; margin-top: 30px; font-size: 1.8em; }
+        h3 { color: #3498db; margin-top: 20px; font-size: 1.4em; }
+        h4 { color: #5dade2; margin-top: 15px; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; box-shadow: 0 2px 3px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #dee2e6; padding: 12px; text-align: left; }
+        th { background-color: #e9ecef; font-weight: 600; color: #495057; }
+        .practice-space { 
+            background-color: #ffffff; 
+            border: 2px solid #007bff; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 8px; 
+        }
+        .chart-container { 
+            display: flex; 
+            align-items: flex-end; 
+            height: 150px; 
+            border-left: 1px solid #333; 
+            border-bottom: 1px solid #333; 
+            margin-top: 20px; 
+            padding-left: 5px;
+            position: relative;
+        }
+        .bar {
+            width: 30px;
+            margin: 0 5px;
+            text-align: center;
+            color: white;
+            font-size: 0.8em;
+            transition: height 0.5s;
+            position: relative;
+            background-color: #3498db;
+        }
+        .bar-label {
+            position: absolute;
+            top: -15px;
+            width: 100%;
+            color: #333;
+            font-weight: bold;
+        }
+        .target-line {
+            position: absolute;
+            top: 15px; 
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #e74c3c; 
+            z-index: 10;
+        }
+        .target-label {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 0.7em;
+        }
+        input[type="number"] { padding: 5px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 3px; }
+        button { padding: 10px 15px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        
+        /* Estilos del Embudo Simulado */
+        .funnel-stage {
+            text-align: center;
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+        .funnel-bar {
+            background: #3498db;
+            height: 20px;
+            line-height: 20px;
+            color: white;
+            transition: width 0.5s;
+            margin: 0 auto;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .funnel-label {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .conversion-drop {
+            font-size: 0.8em;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📚 Manual Interactivo de KPIs</h1>
+
+    <h2>1. KPI: % de Solicitudes Respondidas en menos de 12 horas</h2>
+    <p><strong>Meta:</strong> 90%</p>
+
+    <h3>1.1. Google Sheets: Estructura y Cálculo</h3>
+    <p>Tabla de datos clave para el cálculo del rendimiento diario. Recuerda aplicar formato Porcentaje (%) a la Columna D.</p>
+
+    <h4>Tabla de Datos de Ejemplo</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Total Solicitudes</th>
+                <th>Resueltas &lt; 12h</th>
+                <th>% Cumplimiento (KPI)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>21-Nov-2025</td>
+                <td>100</td>
+                <td>85</td>
+                <td><code>=C2/B2</code> (85.0%)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="tip">
+        <strong>Tip:</strong> Si necesitas una línea de meta constante en el gráfico de Sheets, añade una columna <code>Meta 90%</code> con el valor <code>0.9</code> en todas las filas.
+    </div>
+
+    <h3>1.2. Looker Studio: Gráfico de Medidor (Indicador)</h3>
+
+    <h4>Pasos de Configuración Clave (Pestaña Estilo):</h4>
+    <ol>
+        <li>Selecciona el gráfico <strong><code>Indicador</code></strong>.</li>
+        <li><strong>Métrica:</strong> <code>% Cumplimiento (KPI)</code>.</li>
+        <li><strong>Objetivo:</strong> En la sección <code>Estilo</code>, ingresa <strong><code>0.9</code></strong> en el campo <code>Valor objetivo</code>.</li>
+        <li><strong>Rangos de Color:</strong> Define los límites <strong><code>0.8</code></strong> y <strong><code>0.9</code></strong> en la sección <code>Límites de los intervalos</code> para crear las zonas Rojo/Amarillo/Verde.</li>
+    </ol>
+
+    <div class="practice-space">
+        <h4>🛠️ ESPACIO DE PRÁCTICA 1: Simulación del Indicador (Medidor)</h4>
+        <p><strong>Objetivo:</strong> Ver cómo el gráfico de Medidor cambia de color al alcanzar la meta del 90%.</p>
+        
+        <label for="totalRequests">Total Solicitudes:</label>
+        <input type="number" id="totalRequests" value="100" min="1" oninput="updateChart()">
+        
+        <label for="resolvedRequests">Resueltas &lt; 12h:</label>
+        <input type="number" id="resolvedRequests" value="85" min="0" oninput="updateChart()">
+        
+        <button onclick="updateChart()">Actualizar KPI y Gráfico</button>
+
+        <p><strong>KPI Actual:</strong> <span id="kpiValue">85.0%</span></p>
+
+        <div style="position: relative;">
+            <div class="target-line"></div>
+            <div class="target-label">META 90%</div>
+            <div class="chart-container">
+                <div id="barChart" class="bar">
+                    <span id="barLabel" class="bar-label">85%</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 5px; font-size: 0.8em;">0%</p>
+        </div>
+
+        <script>
+            function updateChart() {
+                const total = parseInt(document.getElementById('totalRequests').value);
+                const resolved = parseInt(document.getElementById('resolvedRequests').value);
+
+                if (total <= 0 || resolved > total || isNaN(total) || isNaN(resolved)) {
+                    document.getElementById('kpiValue').textContent = 'Error de datos';
+                    document.getElementById('barChart').style.height = '0%';
+                    document.getElementById('barChart').style.backgroundColor = '#3498db';
+                    document.getElementById('barLabel').textContent = 'Error';
+                    return;
+                }
+
+                const kpi = (resolved / total) * 100;
+                const barHeight = kpi; 
+                
+                document.getElementById('kpiValue').textContent = kpi.toFixed(1) + '%';
+                document.getElementById('barChart').style.height = `${barHeight}%`;
+                document.getElementById('barLabel').textContent = `${kpi.toFixed(0)}%`;
+
+                const barElement = document.getElementById('barChart');
+                if (kpi >= 90) {
+                    barElement.style.backgroundColor = '#2ecc71'; // Verde (Logro)
+                } else if (kpi >= 80) {
+                    barElement.style.backgroundColor = '#f1c40f'; // Amarillo (Advertencia)
+                } else {
+                    barElement.style.backgroundColor = '#e74c3c'; // Rojo (Fallo)
+                }
+            }
+            document.addEventListener('DOMContentLoaded', updateChart);
+        </script>
+    </div>
+
+    <h2>2. KPI: Tasa de Conversión de Visitas a Inscritos</h2>
+    <p><strong>Meta Sugerida:</strong> 2.5% de conversión total.</p>
+
+    <h3>2.1. Google Sheets: Estructura para el Embudo</h3>
+    <p>El gráfico de Embudo requiere el conteo de usuarios por etapa:</p>
+
+    <h4>Tabla de Datos de Ejemplo para Embudo</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Etapa</th>
+                <th>Conteo de Usuarios</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Visitas</td>
+                <td>10000</td>
+            </tr>
+            <tr>
+                <td>Leads</td>
+                <td>500</td>
+            </tr>
+            <tr>
+                <td>Aplicantes</td>
+                <td>300</td>
+            </tr>
+            <tr>
+                <td>Inscritos</td>
+                <td>250</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2. Looker Studio: Configuración del Gráfico de Embudo</h3>
+
+    <div class="practice-space">
+        <h4>🛠️ ESPACIO DE PRÁCTICA 2: Simulación del Embudo (Interactivo)</h4>
+        <p><strong>Objetivo:</strong> Visualizar cómo la pérdida de usuarios afecta la forma del embudo.</p>
+
+        <label for="visits2">Visitas (A):</label><input type="number" id="visits2" value="10000" min="1" oninput="calculateFunnel()">
+        <label for="leads">Leads (B):</label><input type="number" id="leads" value="500" min="0" oninput="calculateFunnel()">
+        <label for="applicants">Aplicantes (C):</label><input type="number" id="applicants" value="300" min="0" oninput="calculateFunnel()">
+        <label for="enrollments2">Inscritos (D):</label><input type="number" id="enrollments2" value="250" min="0" oninput="calculateFunnel()">
+        <button onclick="calculateFunnel()">Generar Embudo</button>
+
+        <div id="funnelSimulation">
+            </div>
+
+        <script>
+            function calculateFunnel() {
+                const visits = parseInt(document.getElementById('visits2').value);
+                const leads = parseInt(document.getElementById('leads').value);
+                const applicants = parseInt(document.getElementById('applicants').value);
+                const enrollments = parseInt(document.getElementById('enrollments2').value);
+
+                const data = [
+                    { name: 'Visitas', count: visits, max: visits },
+                    { name: 'Leads', count: leads, max: visits },
+                    { name: 'Aplicantes', count: applicants, max: visits },
+                    { name: 'Inscritos', count: enrollments, max: visits }
+                ];
+
+                const container = document.getElementById('funnelSimulation');
+                container.innerHTML = '';
+                
+                let prevCount = visits;
+
+                data.forEach((stage, index) => {
+                    const widthPercent = (stage.count / visits) * 100;
+                    const stageDiv = document.createElement('div');
+                    stageDiv.className = 'funnel-stage';
+
+                    // Etiqueta de caída
+                    if (index > 0) {
+                        const dropRate = 100 * (1 - (stage.count / prevCount));
+                        const dropDiv = document.createElement('div');
+                        dropDiv.className = 'conversion-drop';
+                        dropDiv.textContent = `Pérdida: ${dropRate.toFixed(1)}%`;
+                        container.appendChild(dropDiv);
+                    }
+
+                    // Barra del Embudo
+                    stageDiv.innerHTML = `
+                        <div class="funnel-bar" style="width: ${widthPercent > 100 ? 100 : widthPercent}%;">
+                            ${stage.name}
+                        </div>
+                        <div class="funnel-label">${stage.count.toLocaleString()} usuarios (${widthPercent.toFixed(1)}% del total)</div>
+                    `;
+                    container.appendChild(stageDiv);
+                    prevCount = stage.count;
+                });
+            }
+            document.addEventListener('DOMContentLoaded', calculateFunnel);
+        </script>
+
+        <h4 style="margin-top: 25px;">Explicación Looker Studio (Gráfico de Embudo)</h4>
+        <p>El objetivo del **Gráfico de embudo de conversión** es mostrar estos datos visualmente, con la sección más ancha en la cima y la más estrecha en la base. Su configuración es:</p>
+        
+        <ol>
+            <li><strong>Selección:</strong> En Looker Studio, selecciona <code>Gráfico de embudo de conversión</code>.</li>
+            <li><strong>Dimensión (Etapa):</strong> Asigna la columna <code>Etapa</code>. Esto define el orden (Visitas, Leads, etc.).</li>
+            <li><strong>Métrica (Conteo):</strong> Asigna la columna <code>Conteo de Usuarios</code>. Esto define el tamaño de las barras.</li>
+            <li><strong>Métrica de Conversión:</strong> Vuelve a asignar <code>Conteo de Usuarios</code>. **Esto es CRUCIAL**, ya que obliga al gráfico a calcular el porcentaje de caída entre cada etapa (la "Pérdida" que ves arriba).</li>
+            <li><strong>Estilo:</strong> Activa <code>Mostrar etiquetas de conversión</code> para ver las tasas porcentuales junto al embudo.</li>
+        </ol>
+    </div>
+
+</body>
+</html>
